@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg  width="1000" height="750" xmlns="http://www.w3.org/2000/svg" font-family="Liberation Sans,sans-serif" text-anchor="middle" fill="black" font-size="40">
+
+<rect width="1000" height="750" stroke="none" fill="#f8f8f8"/>
+<rect width="798" height="585" x="152" y="45" fill="#fcfcff"/>
+
+<path fill="#efe" stroke="#888" stroke-width="2" d="
+M179,69 L213,91 247,116 271,143 291,157 312,170 336,187 356,195 376,212 399,218 417,229 431,243 443,256 454,261 464,259 474,256 484,262 493,268 501,273 509,277 516,283 523,289 530,289 538,297 547,303 556,305 567,307 578,314 591,318 604,332 624,331 639,325 656,324 683,331 705,363 734,382 763,397 779,446 794,466 807,473 819,478 832,484 846,498 857,507 867,514 877,532 886,540 896,533 910,543
+l4,6 V630 H152 V45
+"/>
+
+<path stroke="black" stroke-width="0.5" stroke-dasharray="10,20" d="
+M142,90 h808
+ M142,144.19 h808
+ M142,215.81 h808
+M142,270 h808
+ M142,324.19 h808
+ M142,395.81 h808
+M142,450 h808
+ M142,504.19 h808
+ M142,575.81 h808
+M142,630 h808
+"/>
+
+   <g transform="translate(100,0)" fill="#284">
+<g font-size="30">
+<text y="98.75">$100</text>
+<text y="278.75">$10</text>
+<text y="458.75">$1</text>
+<text y="638.75">$0.10</text>
+</g>
+
+<g font-size="20">
+<text y="150">$50</text>
+<text y="222">$20</text>
+<text y="330">$5</text>
+<text y="402">$2</text>
+<text y="510">$0.50</text>
+<text y="582">$0.20</text>
+</g>
+   </g>
+
+<path stroke="black" stroke-width="0.25" d="
+M209,45 v595
+M323,45 v595
+M437,45 v595
+M551,45 v595
+M665,45 v595
+M779,45 v595
+M893,45 v595
+"/>
+
+<path id="FillAboveLineTrace" fill="#ffd" stroke="none" d="
+M179,69 L213,91 247,116 271,143 291,157 312,170 336,187 356,195 376,212 399,218 417,229 431,243 443,256 454,261 464,259 474,256 484,262 493,268 501,273 509,277 516,283 523,289 530,289 538,297 547,303 556,305 567,307 578,314 591,318 604,332 624,331 639,325 656,324 683,331 705,363 734,382 763,397 779,446 794,466 807,473 819,478 832,484 846,498 857,507 867,514 877,532 886,540 896,533 910,543
+l3,6 V630 H950 V45 H152 V45
+"/>
+
+<g font-size="35" transform="translate(0,678.750)">
+<text x="209">1 MW</text>
+<text x="323">10</text>
+<text x="437">100</text>
+<text x="551">1 GW</text>
+<text x="665">10</text>
+<text x="779">100</text>
+<text x="893">1 TW</text>
+</g>
+
+<g fill="#6c6" stroke="black" stroke-width="1">
+<circle cx="178.5" cy="69.1" r="4"/>
+<circle cx="212.8" cy="91.3" r="4"/>
+<circle cx="247.1" cy="116" r="4"/>
+<circle cx="271.2" cy="143" r="4"/>
+<circle cx="291" cy="156.6" r="4"/>
+<circle cx="311.7" cy="169.6" r="7"/>
+<circle cx="335.5" cy="187" r="4"/>
+<circle cx="355.8" cy="195.4" r="4"/>
+<circle cx="376.1" cy="212.1" r="4"/>
+<circle cx="399.3" cy="217.9" r="4"/>
+<circle cx="416.8" cy="228.5" r="7"/>
+<circle cx="431.3" cy="243.3" r="4"/>
+<circle cx="443.3" cy="256" r="4"/>
+<circle cx="453.9" cy="261.4" r="4"/>
+<circle cx="464.2" cy="258.8" r="4"/>
+<circle cx="474.3" cy="256.1" r="7"/>
+<circle cx="483.8" cy="262.1" r="4"/>
+<circle cx="492.9" cy="267.7" r="4"/>
+<circle cx="501.2" cy="272.9" r="4"/>
+<circle cx="508.5" cy="277.2" r="4"/>
+<circle cx="515.6" cy="283.4" r="7"/>
+<circle cx="522.7" cy="288.6" r="4"/>
+<circle cx="529.7" cy="288.9" r="4"/>
+<circle cx="538.1" cy="297" r="4"/>
+<circle cx="546.6" cy="303.2" r="4"/>
+<circle cx="555.9" cy="304.7" r="7"/>
+<circle cx="566.7" cy="307.3" r="4"/>
+<circle cx="578.4" cy="314.3" r="4"/>
+<circle cx="590.7" cy="318.2" r="4"/>
+<circle cx="604" cy="332.1" r="4"/>
+<circle cx="624.3" cy="331.2" r="7"/>
+<circle cx="639" cy="324.5" r="4"/>
+<circle cx="655.6" cy="323.9" r="4"/>
+<circle cx="683.2" cy="331.2" r="4"/>
+<circle cx="705.2" cy="362.7" r="4"/>
+<circle cx="733.5" cy="381.9" r="7"/>
+<circle cx="762.5" cy="397.4" r="4"/>
+<circle cx="779.4" cy="445.7" r="4"/>
+<circle cx="794.4" cy="466.1" r="4"/>
+<circle cx="806.6" cy="472.5" r="4"/>
+<circle cx="818.6" cy="478.1" r="7"/>
+<circle cx="832.4" cy="484.3" r="4"/>
+<circle cx="846.2" cy="498" r="4"/>
+<circle cx="857" cy="507.1" r="4"/>
+<circle cx="866.5" cy="514" r="4"/>
+<circle cx="876.6" cy="532.1" r="7"/>
+<circle cx="885.7" cy="540.3" r="4"/>
+<circle cx="895.9" cy="532.6" r="4"/>
+<circle cx="909.9" cy="542.6" r="4"/>
+</g>
+
+<g font-size="15" text-anchor="start">
+<text x="310" y="160">1980</text>
+<text x="470" y="245">1990</text>
+<text x="555" y="295">2000</text>
+<text x="735" y="373">2010</text>
+<text x="867" y="535" text-anchor="end">2020</text>
+</g>
+   <g transform="translate(915,100)" font-size="45" text-anchor="end">
+<text>Price of power from solar</text>
+<text y="50">photovoltaic (PV) panels</text>
+
+<g font-size="40" fill="#555" font-style="italic">
+<text y="110">(convert sunlight</text>
+<text y="150">into electricity)</text>
+</g>
+   </g>
+
+<text transform="translate(50,360) rotate(-90)">Price per watt</text>
+<text x="551" y="730"> ► Installed capacity (cumulative)  ►</text>
+
+<g fill="#284">
+<path stroke-width="3" stroke="#284" stroke-linejoin="round" transform="translate(178.5,78.9) rotate(34)" d="M10,20 h833 v-10 l20,10 l-20,10 v-10"/>
+<text transform="translate(500,370) rotate(34)">► Learning rate = 20% ►</text>
+<text transform="translate(485,390) rotate(34)" font-size="16">(average price decline for each doubling of capacity)</text>
+</g>
+
+   <g transform="translate(275,502)" font-size="30">
+<text x="112.5" y="-8">Changes</text>
+<path fill="#284" stroke-width="4" stroke-linejoin="round" stroke="#284" d="M0,3 h200 v-10 l20,10 l-20,10 v-10"/>
+<text x="112.5" y="40">1975 through 2023</text>
+   </g>
+
+<g transform="translate(290,600)" fill="#6c6">
+<circle r="10" stroke="black" stroke-width="1"/>
+<text x="25" y="10" text-anchor="start" font-size="30">Annual values</text>
+</g>
+
+<g transform="translate(5,745)" font-size="15" text-anchor="start" fill="#888">
+<text>Constant 2023 US$ per watt</text>
+</g>
+
+<!-- Cover edges of plot area -->
+<rect width="798" height="585" x="152" y="45" stroke="#888888" stroke-width="1" fill="none"/>
+</svg>
