@@ -10,15 +10,36 @@ The price of solar PV modules drops about 20 to 25% for every doubling of cumula
 
 $$C(x) = C_0 \left(\frac{x}{x_0}\right)^{b}, \qquad b = \log_2(1 - LR)$$
 
-`C` is unit cost, `x` cumulative installed capacity, `LR` the learning rate (cost drop per doubling).
+`C` is unit cost, `x` cumulative installed capacity, `LR` the learning rate (cost drop per doubling). The classic Swanson curve above is the **module** price only.
 
-| Technology | Learning rate | 2024 cost | 2024 cumulative |
-|---|---|---|---|
-| Solar PV | 25.1% | 0.227 USD/Wp | 2247 GW |
-| Wind (75% onshore, 25% offshore) | 10.5% | 1.59 USD/W | 1056 GW |
-| Li-ion batteries | 18.9% | 115 USD/kWh | 120 GWh |
+## Two-part cost model
 
-Sources: ITRPV 2024, Fraunhofer ISE 2024, IEA-PVPS Snapshot 2024, NREL ATB 2024.
+Hardware (modules, turbines, cell packs) learns fast. Installation, permits, grid connection and site costs learn slowly and can rise in real terms: labour gets dearer, permitting takes longer, and the best sites go first. Offshore wind capex rose 2022-24 for these reasons. `cost_model.py` therefore splits each technology:
+
+$$C(t) = L_0 \left(\frac{x}{x_0}\right)^{b_L} + N_0 \left(\frac{x}{x_0}\right)^{b_N} (1+g)^{t-2024}$$
+
+with `g` a real drift per year on the non-learning part. With a positive drift the total cost can bottom out and rise again.
+
+**All costs are in real 2024 USD.** Use `--nominal` for nominal USD (default inflation 2%/yr).
+
+| Technology | Part | 2024 cost (real 2024 USD) | Learning rate | Real drift |
+|---|---|---|---|---|
+| Solar PV (utility scale) | Module | 0.227 USD/Wp | 25% | +0.0%/yr |
+| Solar PV (utility scale) | BOS + installation | 0.65 USD/Wp | 12% | +0.0%/yr |
+| Wind onshore | Turbine | 0.75 USD/W | 10% | +0.0%/yr |
+| Wind onshore | Permits, civil, grid, site | 0.4 USD/W | 0% | +1.0%/yr |
+| Wind offshore | Turbine + foundation | 1.6 USD/W | 8% | +0.0%/yr |
+| Wind offshore | Installation, grid, site, financing | 1.3 USD/W | 0% | +1.5%/yr |
+| Battery storage (4h, utility scale) | Li-ion pack | 115 USD/kWh | 19% | +0.0%/yr |
+| Battery storage (4h, utility scale) | PCS, EPC, grid, site | 120 USD/kWh | 8% | +0.0%/yr |
+
+Sources and assumptions per technology are in [`params.json`](params.json), which the web page reads too. Wind drift values are assumptions, not measurements.
+
+```bash
+python cost_model.py             # -> cost_projection_real_2024_usd.csv
+python cost_model.py --nominal   # -> cost_projection_nominal_usd.csv
+pytest test_cost_model.py
+```
 
 ## Batteries follow the same curve
 
@@ -32,15 +53,17 @@ Sources: ITRPV 2024, Fraunhofer ISE 2024, IEA-PVPS Snapshot 2024, NREL ATB 2024.
 
 | File | What it does |
 |---|---|
+| `cost_model.py` | Two-part model (learning + non-learning with drift), reads `params.json` |
 | `swansons_law_model.py` | Basic Wright's Law projection for PV, wind and batteries |
 | `swansons_law_v2_accurate.py` | Calibrated on 2024 data, S-curve deployment |
 | `swansons_law_v3_enhanced.py` | Dash app: scenarios, sliders, CSV and plot export |
 | `swansons_law_interactive.py` | Interactive Plotly/Dash version |
 | `test_wrights_law.py` | Checks that cost falls as cumulative capacity grows |
-| `swansons_law_results.csv` | Model output per year |
+| `swansons_law_results.csv` | Output of `swansons_law_model.py` (single-part, real USD) |
+| `cost_projection_*.csv` | Output of `cost_model.py` |
 
 ```bash
-pip install numpy pandas plotly dash dash-bootstrap-components
+pip install numpy pandas pytest plotly dash dash-bootstrap-components
 python swansons_law_v3_enhanced.py
 ```
 
