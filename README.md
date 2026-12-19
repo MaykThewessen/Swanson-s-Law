@@ -31,7 +31,7 @@ with `g` a real drift per year on the non-learning part. With a positive drift t
 | Wind offshore | Turbine + foundation | 1.6 USD/W | 8% | +0.0%/yr |
 | Wind offshore | Installation, grid, site, financing | 1.3 USD/W | 0% | +1.5%/yr |
 | Battery storage (4h, utility scale) | Li-ion pack | 115 USD/kWh | 19% | +0.0%/yr |
-| Battery storage (4h, utility scale) | PCS, EPC, grid, site | 50 USD/kWh | 8% | +0.0%/yr |
+| Battery storage (4h, utility scale) | PCS, EPC, grid, site | 90 USD/kWh | 8% | +0.0%/yr |
 
 Sources and assumptions per technology are in [`params.json`](params.json), which the web page reads too. Wind drift values are assumptions, not measurements.
 
