@@ -41,13 +41,13 @@ def calculate_learning_curve(initial_cost, cumulative_capacity,
     """
     Calculate cost based on learning curve (Swanson's Law)
 
-    Cost = Initial_Cost * (Cumulative_Capacity / Initial_Cumulative) ^ (-log2(1 - Learning_Rate))
+    Cost = Initial_Cost * (Cumulative_Capacity / Initial_Cumulative) ^ log2(1 - Learning_Rate)
     """
     if cumulative_capacity <= 0:
         return initial_cost
 
     # Learning index (progress ratio exponent)
-    learning_index = -np.log2(1 - learning_rate)
+    learning_index = np.log2(1 - learning_rate)  # negative: cost falls
 
     # Calculate cost
     cost = initial_cost * (cumulative_capacity / initial_cumulative) ** learning_index
