@@ -12,10 +12,20 @@
       "annual_0": 600,
       "annual_growth": 0.05,
       "parts": {
-        "learning": {"label": "Module", "cost_0": 0.227, "learning_rate": 0.25, "drift": 0.0},
-        "other": {"label": "BOS + installation", "cost_0": 0.65, "learning_rate": 0.12, "drift": 0.0}
+        "learning": {
+          "label": "Module",
+          "cost_0": 0.227,
+          "learning_rate": 0.25,
+          "drift": 0.0
+        },
+        "other": {
+          "label": "BOS + installation",
+          "cost_0": 0.5,
+          "learning_rate": 0.12,
+          "drift": 0.0
+        }
       },
-      "sources": "Module: Fraunhofer ISE 2024. BOS: IRENA Renewable Power Generation Costs 2023 (global utility total ~0.76 USD/W; BOS share 70-75%). BOS learning rate: IRENA, Kavlak et al. 2018."
+      "sources": "Module: Fraunhofer ISE 2024. BOS + installation: 0.50 USD/Wp in 2024. BOS learning rate: IRENA, Kavlak et al. 2018."
     },
     "wind_onshore": {
       "label": "Wind onshore",
@@ -25,8 +35,18 @@
       "annual_0": 109,
       "annual_growth": 0.04,
       "parts": {
-        "learning": {"label": "Turbine", "cost_0": 0.75, "learning_rate": 0.10, "drift": 0.0},
-        "other": {"label": "Permits, civil, grid, site", "cost_0": 0.40, "learning_rate": 0.0, "drift": 0.01}
+        "learning": {
+          "label": "Turbine",
+          "cost_0": 0.75,
+          "learning_rate": 0.1,
+          "drift": 0.0
+        },
+        "other": {
+          "label": "Permits, civil, grid, site",
+          "cost_0": 0.4,
+          "learning_rate": 0.0,
+          "drift": 0.01
+        }
       },
       "sources": "Total ~1.15 USD/W (IRENA 2023). Turbine share ~65%. Drift: rising permitting cost and site depletion, assumption."
     },
@@ -38,8 +58,18 @@
       "annual_0": 8,
       "annual_growth": 0.12,
       "parts": {
-        "learning": {"label": "Turbine + foundation", "cost_0": 1.6, "learning_rate": 0.08, "drift": 0.0},
-        "other": {"label": "Installation, grid, site, financing", "cost_0": 1.3, "learning_rate": 0.0, "drift": 0.015}
+        "learning": {
+          "label": "Turbine + foundation",
+          "cost_0": 1.6,
+          "learning_rate": 0.08,
+          "drift": 0.0
+        },
+        "other": {
+          "label": "Installation, grid, site, financing",
+          "cost_0": 1.3,
+          "learning_rate": 0.0,
+          "drift": 0.015
+        }
       },
       "sources": "Total ~2.9 USD/W (IRENA 2023, after 2022-24 cost rises). Drift: deeper water, longer export cables, supply chain, assumption."
     },
@@ -51,10 +81,20 @@
       "annual_0": 1300,
       "annual_growth": 0.12,
       "parts": {
-        "learning": {"label": "Li-ion pack", "cost_0": 115, "learning_rate": 0.19, "drift": 0.0},
-        "other": {"label": "PCS, EPC, grid, site", "cost_0": 120, "learning_rate": 0.08, "drift": 0.0}
+        "learning": {
+          "label": "Li-ion pack",
+          "cost_0": 115,
+          "learning_rate": 0.19,
+          "drift": 0.0
+        },
+        "other": {
+          "label": "PCS, EPC, grid, site",
+          "cost_0": 50,
+          "learning_rate": 0.08,
+          "drift": 0.0
+        }
       },
-      "sources": "Pack: BNEF 2024 (115 USD/kWh). Pack learning is driven by all Li-ion production incl. EVs, so cumulative is all Li-ion (~4 TWh). Rest of system: NREL ATB 2024, assumption."
+      "sources": "Pack: BNEF 2024 (115 USD/kWh). Pack learning is driven by all Li-ion production incl. EVs, so cumulative is all Li-ion (~4 TWh). Rest of system 50 USD/kWh, total ~165 USD/kWh in line with BNEF 2024 turnkey average."
     }
   }
 }

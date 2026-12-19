@@ -25,13 +25,13 @@ with `g` a real drift per year on the non-learning part. With a positive drift t
 | Technology | Part | 2024 cost (real 2024 USD) | Learning rate | Real drift |
 |---|---|---|---|---|
 | Solar PV (utility scale) | Module | 0.227 USD/Wp | 25% | +0.0%/yr |
-| Solar PV (utility scale) | BOS + installation | 0.65 USD/Wp | 12% | +0.0%/yr |
+| Solar PV (utility scale) | BOS + installation | 0.5 USD/Wp | 12% | +0.0%/yr |
 | Wind onshore | Turbine | 0.75 USD/W | 10% | +0.0%/yr |
 | Wind onshore | Permits, civil, grid, site | 0.4 USD/W | 0% | +1.0%/yr |
 | Wind offshore | Turbine + foundation | 1.6 USD/W | 8% | +0.0%/yr |
 | Wind offshore | Installation, grid, site, financing | 1.3 USD/W | 0% | +1.5%/yr |
 | Battery storage (4h, utility scale) | Li-ion pack | 115 USD/kWh | 19% | +0.0%/yr |
-| Battery storage (4h, utility scale) | PCS, EPC, grid, site | 120 USD/kWh | 8% | +0.0%/yr |
+| Battery storage (4h, utility scale) | PCS, EPC, grid, site | 50 USD/kWh | 8% | +0.0%/yr |
 
 Sources and assumptions per technology are in [`params.json`](params.json), which the web page reads too. Wind drift values are assumptions, not measurements.
 
