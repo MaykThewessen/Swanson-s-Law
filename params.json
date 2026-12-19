@@ -89,12 +89,12 @@
         },
         "other": {
           "label": "PCS, EPC, grid, site",
-          "cost_0": 90,
+          "cost_0": 120,
           "learning_rate": 0.08,
           "drift": 0.0
         }
       },
-      "sources": "Pack: BNEF 2024 (115 USD/kWh). Pack learning is driven by all Li-ion production incl. EVs, so cumulative is all Li-ion (~4 TWh). Rest of system 90 USD/kWh, total ~205 USD/kWh."
+      "sources": "Pack: BNEF 2024 (115 USD/kWh). Pack learning is driven by all Li-ion production incl. EVs, so cumulative is all Li-ion (~4 TWh). Rest of system: NREL ATB 2024, assumption."
     }
   }
 }
