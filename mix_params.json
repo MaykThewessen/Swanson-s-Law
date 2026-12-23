@@ -1,0 +1,145 @@
+{
+  "start_year": 2025,
+  "end_year": 2100,
+  "calibration": {
+    "fit": [
+      2019,
+      2025
+    ],
+    "shape_fit": [
+      2012,
+      2025
+    ],
+    "backtest_fit": [
+      2012,
+      2019
+    ],
+    "backtest_end": 2025
+  },
+  "technologies": {
+    "solar": {
+      "label": "Solar",
+      "capex_from": "pv",
+      "flh": 1300,
+      "life": 30,
+      "opex": 10,
+      "hardware_floor": 0.25
+    },
+    "wind_onshore": {
+      "label": "Wind onshore",
+      "capex_from": "wind_onshore",
+      "flh": 2900,
+      "life": 25,
+      "opex": 10,
+      "hardware_floor": 0.4,
+      "potential_twh": 30000
+    },
+    "wind_offshore": {
+      "label": "Wind offshore",
+      "capex_from": "wind_offshore",
+      "flh": 3700,
+      "life": 27,
+      "opex": 20,
+      "hardware_floor": 0.4,
+      "potential_twh": 30000
+    },
+    "hydro": {
+      "label": "Hydro",
+      "lcoe": 57,
+      "potential_twh": 8000
+    },
+    "nuclear": {
+      "label": "Nuclear",
+      "lcoe": 90
+    },
+    "other_re": {
+      "label": "Bio, geothermal",
+      "lcoe": 80,
+      "potential_twh": 4000
+    },
+    "fossil": {
+      "label": "Fossil",
+      "lcoe": 75
+    }
+  },
+  "storage": {
+    "capex_from": "battery",
+    "cycles": 330,
+    "efficiency": 0.88,
+    "life": 15,
+    "hardware_floor": 0.3,
+    "free_solar_share": 0.1,
+    "shift_slope": 1.2,
+    "shift_max": 0.6,
+    "other_liion_sat_gwh": 8000,
+    "other_liion_growth": 0.15
+  },
+  "scenarios": {
+    "slow": {
+      "label": "Slow",
+      "demand_sat_twh": 90000,
+      "demand_growth": 0.025,
+      "carbon_2060": 20,
+      "wacc": 0.08,
+      "solar_seasonal": 160,
+      "wind_integration": 200,
+      "lr_scale": 0.8,
+      "nuclear_scale": 1.0,
+      "fossil_scale": 0.9,
+      "diffusion_scale": 0.8,
+      "shape_scale": 1.0,
+      "cost_response": 4
+    },
+    "central": {
+      "label": "Central",
+      "demand_sat_twh": 130000,
+      "demand_growth": 0.03,
+      "carbon_2060": 50,
+      "wacc": 0.07,
+      "solar_seasonal": 120,
+      "wind_integration": 150,
+      "lr_scale": 1.0,
+      "nuclear_scale": 1.0,
+      "fossil_scale": 1.0,
+      "diffusion_scale": 1.0,
+      "shape_scale": 1.0,
+      "cost_response": 4
+    },
+    "fast": {
+      "label": "Fast",
+      "demand_sat_twh": 180000,
+      "demand_growth": 0.035,
+      "carbon_2060": 90,
+      "wacc": 0.06,
+      "solar_seasonal": 80,
+      "wind_integration": 100,
+      "lr_scale": 1.1,
+      "nuclear_scale": 1.0,
+      "fossil_scale": 1.1,
+      "diffusion_scale": 1.15,
+      "shape_scale": 1.0,
+      "cost_response": 4
+    }
+  },
+  "monte_carlo": {
+    "samples": 1000,
+    "seed": 1,
+    "relative_sigma": {
+      "demand_sat_twh": 0.25,
+      "demand_growth": 0.15,
+      "carbon_2060": 0.6,
+      "wacc": 0.15,
+      "solar_seasonal": 0.4,
+      "wind_integration": 0.4,
+      "lr_scale": 0.15,
+      "nuclear_scale": 0.2,
+      "fossil_scale": 0.15,
+      "diffusion_scale": 0.2,
+      "shape_scale": 0.5,
+      "cost_response": 0.3
+    }
+  },
+  "notes": "LCOE in real 2024 USD/MWh, generation in TWh. Observed: history.csv, except the offshore split of wind, which is approximate. Assumptions: demand saturation, carbon cost, cost response, turnover, integration costs, floors, potentials (economic and social limits, not technical ones), scenario settings and Monte Carlo spreads.",
+  "turnover_years": 40,
+  "life_spread": 8
+}

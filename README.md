@@ -41,6 +41,36 @@ python cost_model.py --nominal   # -> cost_projection_nominal_usd.csv
 pytest test_cost_model.py
 ```
 
+## World electricity mix to 2100
+
+`mix_model.py` turns the cost curves into an electricity mix. It covers electricity, not total energy.
+
+1. **Cost sets the ceiling.** LCOE (capex, WACC, full-load hours) plus storage, seasonal, grid and scarcity costs that rise with share.
+2. **History sets the pace.** Solar and wind grow towards that ceiling on an S-curve fitted to observed growth. Hydro, nuclear and biomass turn over slowly, fossil fills the rest.
+3. **Deployment feeds back into cost** through Wright's Law. Retired plant is replaced, so learning continues after saturation, only slower.
+
+| | 2025 | 2035 | 2050 | 2080 | 2100 |
+|---|---|---|---|---|---|
+| Solar | 9% | 22% (18 to 26) | 34% (28 to 38) | 43% (34 to 48) | 45% (37 to 52) |
+| Wind onshore | 8% | 14% (12 to 16) | 24% (19 to 28) | 29% (25 to 32) | 27% (23 to 30) |
+| Wind offshore | 1% | 2% (1 to 3) | 3% (2 to 5) | 4% (2 to 7) | 3% (1 to 6) |
+| Hydro | 14% | 14% (14 to 14) | 13% (13 to 14) | 11% (10 to 12) | 9% (8 to 10) |
+| Nuclear | 9% | 8% (6 to 10) | 7% (4 to 11) | 8% (4 to 14) | 9% (4 to 16) |
+| Bio, geothermal | 3% | 3% (3 to 3) | 4% (3 to 4) | 4% (3 to 4) | 4% (3 to 4) |
+| Fossil | 57% | 37% (31 to 42) | 15% (9 to 22) | 2% (0 to 7) | 2% (0 to 7) |
+| **Total TWh** | 31773 | 42227 | 60584 | 96425 | 112323 |
+
+Central scenario. In brackets the 10th to 90th percentile of 1000 Monte Carlo runs. The range covers input uncertainty, not model structure, so the true range is wider.
+
+**Backtest:** fitted on 2012 to 2019, the model gives 6.3% solar in 2025. Observed was 8.7%, extending the past trend gives 10.9%. Averaged over all sources the model is no better than the trend (1.1 against 1.0 percentage points). Its value is in the long run, where a trend cannot saturate. It leans low on solar: it builds 427 GW in 2026, while 511 GW was added in 2025.
+
+Observed data is in `history.csv` (Ember, Energy Institute and IRENA via [Our World in Data](https://github.com/owid/energy-data), CC BY). The offshore share of wind is approximate. Demand, carbon cost, integration costs and resource limits are assumptions, listed in [`mix_params.json`](mix_params.json).
+
+```bash
+python mix_model.py              # -> mix_projection.csv, mix_results.json
+pytest test_mix_model.py
+```
+
 ## Batteries follow the same curve
 
 ![BNEF: battery learning curve matches PV](BNEF-Battery-Energy-Storage-Learning-Curve-is-the-Same-as-PV-Learning-Curve.png)
@@ -53,6 +83,7 @@ pytest test_cost_model.py
 
 | File | What it does |
 |---|---|
+| `mix_model.py` | World electricity mix to 2100 with S-curves, scenarios and Monte Carlo |
 | `cost_model.py` | Two-part model (learning + non-learning with drift), reads `params.json` |
 | `swansons_law_model.py` | Basic Wright's Law projection for PV, wind and batteries |
 | `swansons_law_v2_accurate.py` | Calibrated on 2024 data, S-curve deployment |

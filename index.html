@@ -52,6 +52,22 @@ a{color:var(--acc2)}footer{margin-top:64px;color:var(--mut);font-size:.85rem}
 <svg id="ch2" viewBox="0 0 900 380" width="100%"></svg>
 <p class="note" id="src"></p>
 <p class="note">Parameters live in <a href="params.json">params.json</a> and are shared with <code>cost_model.py</code>. Inputs marked as assumptions in the sources are estimates, not measurements.</p>
+<h2>World electricity mix to 2100</h2>
+<p>Costs set the ceiling for each technology, observed growth sets the pace, and storage, seasonal and grid costs rise with share. The result is an S-curve for solar and wind. These are scenarios, not forecasts, and they cover electricity only.</p>
+<div class="tabs" id="mixS"></div>
+<div class="tabs" id="mixV"></div>
+<div id="mixL" class="note"></div>
+<svg id="mix" viewBox="0 0 900 400" width="100%" role="img" aria-label="World electricity generation by source, 2025 to 2100"></svg>
+<div style="overflow-x:auto"><table id="mixT"></table></div>
+<p class="note">Ranges are the 10th to 90th percentile of 1000 Monte Carlo runs around the Central scenario. They cover the uncertainty in the inputs, not errors in the model structure, so the true range is wider.</p>
+<h3>Why learning slows down</h3>
+<p>Cost falls per doubling of everything ever built. In the Central scenario a doubling of solar takes about 4 years today, 15 years in 2050 and 27 years in 2080, when factories mostly replace old panels. Costs keep falling, but slowly.</p>
+<svg id="bld" viewBox="0 0 900 260" width="100%" role="img" aria-label="Solar and wind capacity built per year"></svg>
+<h3>Check against reality</h3>
+<p>Fitted on 2012 to 2019 only, then asked to predict 2025. The model was too low on solar, extending the past trend was too high. On average over all sources both miss by about one percentage point. The model leans low on solar: it builds 427 GW in 2026, while 511 GW was added in 2025.</p>
+<div style="overflow-x:auto"><table id="bt"></table></div>
+<p class="note">Data: Ember and Energy Institute, IRENA, via <a href="https://github.com/owid/energy-data">Our World in Data</a> (CC BY). Model: <code>mix_model.py</code>. Assumptions: <a href="mix_params.json">mix_params.json</a>.</p>
+
 <h2>Parameters (from params.json)</h2>
 <table><tr><th>Technology</th><th>Part</th><th>2024 cost (real 2024 USD)</th><th>Learning rate</th><th>Real drift</th></tr><tr><td>Solar PV (utility scale)</td><td>Module</td><td>0.227 USD/Wp</td><td>25%</td><td>+0.0%/yr</td></tr><tr><td>Solar PV (utility scale)</td><td>BOS + installation</td><td>0.5 USD/Wp</td><td>12%</td><td>+0.0%/yr</td></tr><tr><td>Wind onshore</td><td>Turbine</td><td>0.75 USD/W</td><td>10%</td><td>+0.0%/yr</td></tr><tr><td>Wind onshore</td><td>Permits, civil, grid, site</td><td>0.4 USD/W</td><td>0%</td><td>+1.0%/yr</td></tr><tr><td>Wind offshore</td><td>Turbine + foundation</td><td>1.6 USD/W</td><td>8%</td><td>+0.0%/yr</td></tr><tr><td>Wind offshore</td><td>Installation, grid, site, financing</td><td>1.3 USD/W</td><td>0%</td><td>+1.5%/yr</td></tr><tr><td>Battery storage (4h, utility scale)</td><td>Li-ion pack</td><td>115 USD/kWh</td><td>19%</td><td>+0.0%/yr</td></tr><tr><td>Battery storage (4h, utility scale)</td><td>PCS, EPC, grid, site</td><td>120 USD/kWh</td><td>8%</td><td>+0.0%/yr</td></tr></table>
 
@@ -118,4 +134,29 @@ function upd(){const t=S[T],L=t.parts.learning,N=t.parts.other;L.learning_rate=+
  s+=`<g transform="translate(${W-m.r-260},${m.t+4})"><rect width="12" height="12" fill="var(--acc)"/><text x="18" y="10">${L.label}</text><rect y="18" width="12" height="12" fill="var(--acc2)"/><text x="18" y="28">${N.label}</text></g>`;
  $('ch2').innerHTML=s}
 $('ch2').onmousemove=e=>{const t=e.target.dataset.t,tp=$('tip');tp.style.display=t?'block':'none';if(t){tp.textContent=t;tp.style.left=e.clientX+12+'px';tp.style.top=e.clientY+12+'px'}};
+</script><script>
+fetch('mix_results.json').then(r=>r.json()).then(R=>{
+const $=id=>document.getElementById(id),K=Object.keys(R.techs),Y=R.years,W=900,m={l:64,r:16,t:12,b:30};
+const C={solar:'#e8a317',wind_onshore:'#2a7fb8',wind_offshore:'#7fc4e8',hydro:'#1f5f5b',nuclear:'#9a6fb0',other_re:'#7fa650',fossil:'#77736b'};
+const O=['fossil','other_re','nuclear','hydro','wind_offshore','wind_onshore','solar'];let S='central',V='share';
+const X=y=>m.l+(y-Y[0])/(Y.at(-1)-Y[0])*(W-m.l-m.r),tot=i=>K.reduce((a,k)=>a+R.scenarios[S].gen[k][i],0);
+const tabs=(id,items,get,set)=>{for(const[k,l]of items){const b=document.createElement('button');b.textContent=l;b.onclick=()=>{set(k);draw()};b.dataset.k=k;b.dataset.g=id;$(id).append(b)}};
+tabs('mixS',Object.entries(R.scenarios).map(([k,v])=>[k,v.label]),0,k=>S=k);tabs('mixV',[['share','Share (%)'],['gen','Generation (TWh)']],0,k=>V=k);
+$('mixL').innerHTML=O.slice().reverse().map(k=>`<span style="margin-right:14px;white-space:nowrap"><i class="sw" style="background:${C[k]}"></i>${R.techs[k]}</span>`).join('');
+const axis=(H,mx,f)=>{let s='<g class="grid">';for(let i=0;i<=5;i++){const v=mx*i/5,y=H-m.b-i/5*(H-m.t-m.b);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${f(v)}</text>`}
+ for(const y of [2025,2040,2050,2060,2070,2080,2090,2100])s+=`<text x="${X(y)}" y="${H-m.b+18}" text-anchor="${y==2100?'end':'middle'}">${y}</text>`;return s+'</g>'};
+const hover=(H,f)=>Y.map((y,i)=>`<rect x="${X(y)-6}" y="${m.t}" width="12" height="${H-m.t-m.b}" fill="transparent" data-t="${f(y,i)}"/>`).join('');
+function draw(){const G=R.scenarios[S].gen,H=400,mx=V=='share'?100:Math.ceil(Math.max(...Y.map((_,i)=>tot(i)))/2e4)*2e4,val=(k,i)=>V=='share'?G[k][i]/tot(i)*100:G[k][i],y=v=>H-m.b-v/mx*(H-m.t-m.b);
+ document.querySelectorAll('#mixS button,#mixV button').forEach(b=>b.classList.toggle('on',b.dataset.k==S||b.dataset.k==V));
+ let s=axis(H,mx,v=>V=='share'?v.toFixed(0)+'%':v.toFixed(0)),base=Y.map(()=>0);
+ for(const k of O){const top=base.map((b,i)=>b+val(k,i));s+=`<polygon fill="${C[k]}" stroke="var(--bg)" stroke-width="1" points="${top.map((v,i)=>X(Y[i])+','+y(v)).join(' ')} ${base.map((v,i)=>X(Y[i])+','+y(v)).reverse().join(' ')}"/>`;base=top}
+ $('mix').innerHTML=s+hover(H,(yr,i)=>`${yr}: `+O.slice().reverse().map(k=>`${R.techs[k]} ${(G[k][i]/tot(i)*100).toFixed(0)}%`).join(', ')+`. Total ${tot(i).toFixed(0)} TWh`);
+ const P=[2025,2035,2050,2080,2100],ix=P.map(p=>Y.indexOf(p)),rg=(k,i)=>S=='central'&&i?` <span class="note">(${R.mc[k][0][i].toFixed(0)} to ${R.mc[k][2][i].toFixed(0)})</span>`:'';
+ $('mixT').innerHTML='<tr><th>'+R.scenarios[S].label+'</th>'+P.map(p=>`<th>${p}</th>`).join('')+'</tr>'+O.slice().reverse().map(k=>`<tr><td>${R.techs[k]}</td>`+ix.map(i=>`<td>${(G[k][i]/tot(i)*100).toFixed(0)}%${rg(k,i)}</td>`).join('')+'</tr>').join('')+'<tr><th>Total TWh</th>'+ix.map(i=>`<th>${tot(i).toFixed(0)}</th>`).join('')+'</tr>';
+ const B=R.scenarios[S].build,h=260,bw=i=>B.wind_onshore[i]+B.wind_offshore[i],bm=Math.ceil(Math.max(...B.solar)/500)*500,yb=v=>h-m.b-v/bm*(h-m.t-m.b),ln=(f,c)=>`<polyline fill="none" stroke="${c}" stroke-width="3" points="${Y.slice(1).map((yr,i)=>X(yr)+','+yb(f(i+1))).join(' ')}"/>`;
+ $('bld').innerHTML=axis(h,bm,v=>v.toFixed(0))+ln(i=>B.solar[i],C.solar)+ln(bw,C.wind_onshore)+`<text x="${m.l+10}" y="${m.t+12}">GW built per year, incl. replacement. Orange: solar, blue: wind</text>`+hover(h,(yr,i)=>i?`${yr}: solar ${B.solar[i]} GW, wind ${bw(i)} GW`:'');
+}
+$('bt').innerHTML='<tr><th>Share of electricity</th><th>2019</th><th>2025 model</th><th>2025 past trend</th><th>2025 observed</th></tr>'+K.map(k=>{const b=R.backtest[k];return `<tr><td>${R.techs[k]}</td><td>${b.start}%</td><td>${b.model}%</td><td>${b.trend}%</td><td><b>${b.observed}%</b></td></tr>`}).join('');
+for(const id of['mix','bld'])$(id).onmousemove=e=>{const t=e.target.dataset.t,p=$('tip');p.style.display=t?'block':'none';if(t){p.textContent=t;p.style.maxWidth='260px';p.style.left=Math.min(e.clientX+12,innerWidth-280)+'px';p.style.top=e.clientY+12+'px'}},$(id).onmouseleave=()=>$('tip').style.display='none';
+draw()});
 </script></body></html>
