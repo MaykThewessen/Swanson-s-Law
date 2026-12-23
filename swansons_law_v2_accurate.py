@@ -50,7 +50,7 @@ INITIAL_CUMULATIVE_WIND = 1056    # GW (GWEC 2024 estimate)
 INITIAL_CUMULATIVE_BATTERY = 120  # GWh (BNEF 2024 estimate)
 
 # Current costs (2024 data)
-INITIAL_COST_PV = 0.227  # USD/Wp (Fraunhofer 2024: ~€0.21/Wp)
+INITIAL_COST_PV = 0.133  # USD/Wp (module, IRENA and others via Our World in Data)
 INITIAL_COST_WIND_ONSHORE = 1.15  # USD/W (NREL 2024)
 INITIAL_COST_WIND_OFFSHORE = 2.90  # USD/W (NREL 2024, recent rebound)
 INITIAL_COST_WIND = 0.75 * INITIAL_COST_WIND_ONSHORE + 0.25 * INITIAL_COST_WIND_OFFSHORE
@@ -61,7 +61,7 @@ INITIAL_COST_BATTERY = 115  # USD/kWh (2024 average, dropped 20% in 2024)
 PV_HISTORICAL_DATA = {
     'years': [1980, 1990, 2000, 2010, 2015, 2020, 2023, 2024],
     'cumulative_gw': [0.005, 0.32, 1.5, 40, 227, 760, 1624, 2247],
-    'cost_usd_wp': [25.0, 8.5, 4.0, 1.8, 0.65, 0.38, 0.26, 0.227]
+    'cost_usd_wp': [25.0, 8.5, 4.0, 1.8, 0.65, 0.38, 0.26, 0.133]
 }
 
 # Battery historical data

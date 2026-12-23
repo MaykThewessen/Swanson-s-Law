@@ -29,3 +29,16 @@ def test_nominal_is_real_times_inflation():
     real = m.project(tech, YEARS)["total"].to_numpy()
     nominal = m.project(tech, YEARS, inflation=0.02)["total"].to_numpy()
     assert nominal == pytest.approx(real * 1.02 ** (YEARS - 2024))
+
+
+def test_parts_add_up_to_total():
+    for tech in m.PARAMS["technologies"].values():
+        df = m.project(tech, YEARS)
+        assert df[["learning", "electronics", "other"]].sum(axis=1).to_numpy() == pytest.approx(df["total"].to_numpy())
+        assert df["total"].iloc[0] == pytest.approx(sum(p["cost_0"] for p in tech["parts"].values()))
+
+
+def test_inverter_learns_faster_than_other_bos():
+    df = m.project(m.PARAMS["technologies"]["pv"], YEARS)
+    left = df.iloc[-1] / df.iloc[0]
+    assert left["learning"] < left["electronics"] < left["other"]

@@ -6,7 +6,7 @@
 2. History sets the pace. Solar and wind grow towards that ceiling on an S-curve,
    d ln(S)/dt = g * (1 - (S/ceiling)**shape), with g and shape fitted to observed
    growth. Hydro, nuclear and biomass turn over slowly, fossil fills the rest.
-3. Deployment feeds back into cost through Wright's Law, using the two-part capex
+3. Deployment feeds back into cost through Wright's Law, using the capex parts
    in params.json. Retired plant is replaced, so learning continues after saturation.
 
 Costs are real 2024 USD/MWh, generation is TWh/yr. Inputs: params.json,
@@ -36,14 +36,14 @@ def crf(wacc, life):
 
 
 def capex(source, ratio, year, lr_scale, floor):
-    """Two-part capex. `ratio` is cumulative capacity relative to 2024."""
-    hw, other = CAPEX[source]["parts"]["learning"], CAPEX[source]["parts"]["other"]
-
-    def learn(part):
-        return ratio ** np.log2(1 - part["learning_rate"] * lr_scale)
-
-    return (hw["cost_0"] * np.maximum(learn(hw), floor)
-            + other["cost_0"] * learn(other) * (1 + other["drift"]) ** (year - CAPEX_YEAR))
+    """Capex as a sum of cost parts, in the unit of params.json. `ratio` is cumulative capacity relative to 2024."""
+    total = 0
+    for name, part in CAPEX[source]["parts"].items():
+        learned = ratio ** np.log2(1 - part["learning_rate"] * lr_scale)
+        if name != "other":   # material cost puts a floor under hardware
+            learned = np.maximum(learned, floor)
+        total = total + part["cost_0"] * learned * (1 + part["drift"]) ** (year - CAPEX_YEAR)
+    return total
 
 
 def shares(year):
@@ -89,11 +89,11 @@ def past_builds(tech, start):
 
 
 def retirement(past, built, life):
-    """Capacity retiring now: the average build over ages life - spread to life + spread."""
-    spread = CFG["life_spread"]
+    """Capacity retiring now: every earlier build year loses its Weibull share for that age."""
     history = past + built[1:]   # built[0] is the start year, already in past
-    ages = range(life - spread, life + spread + 1)
-    return sum(history[-a] for a in ages if a <= len(history)) / len(ages)
+    age = np.arange(len(history), -1, -1)
+    survival = np.exp(-(age / life) ** CFG["weibull_shape"])
+    return sum(gw * lost for gw, lost in zip(history, np.diff(survival)))
 
 
 def simulate(par, start, end, growth, shape, fixed_ceiling=None):
@@ -148,7 +148,7 @@ def simulate(par, start, end, growth, shape, fixed_ceiling=None):
             c = CFG["technologies"][t]
             if t in VRE:
                 ratio = stock[t] / HIST.loc[CAPEX_YEAR, f"{t}_gw"]
-                usd_kw = capex(c["capex_from"], ratio, year, par["lr_scale"], c["hardware_floor"]) * 1000
+                usd_kw = capex(c["capex_from"], ratio, year, par["lr_scale"], c["hardware_floor"])
                 raw = usd_kw * crf(par["wacc"], c["life"]) / c["flh"] * 1000 + c["opex"]
                 anchor.setdefault(t, HIST.loc[start, f"{t}_lcoe"] / raw)
                 lcoe[i] = raw * anchor[t]

@@ -15,7 +15,7 @@ def wrights_law(initial_cost, cumulative_capacity, initial_cumulative, learning_
     return cost
 
 # Test with Solar PV parameters
-initial_cost = 0.227  # USD/Wp in 2024
+initial_cost = 0.133  # USD/Wp in 2024
 initial_cumulative = 2247  # GW in 2024
 learning_rate = 0.251  # 25.1%
 

@@ -1,10 +1,12 @@
-"""Two-part learning-curve cost model.
+"""Learning-curve cost model by cost part.
 
-Each technology's unit cost is split in two parts:
+Each technology's unit cost is a sum of parts, each with its own learning rate
+and real drift:
 
-    C(t) = L0 * (x/x0)**b_L  +  N0 * (x/x0)**b_N * (1 + g)**(t - t0)
+    C(t) = sum of  C_i * (x/x0)**b_i * (1 + g_i)**(t - t0),   b_i = log2(1 - LR_i)
 
 - learning part (module, turbine, cell pack): Wright's Law, b = log2(1 - LR)
+- electronics part (PV inverter, battery power converter), where split out
 - other part (BOS, installation, permits, grid, site): slower learning plus a
   real drift g per year for costs that rise over time (labour, permitting,
   worse sites)
@@ -42,13 +44,12 @@ def project(tech, years, inflation=0.0):
     parts = {}
     for key, p in tech["parts"].items():
         parts[key] = p["cost_0"] * wright(x, tech["cumulative_0"], p["learning_rate"]) * (1 + p["drift"]) ** dt
-    deflator = (1 + inflation) ** dt
+    deflated = {k: parts.get(k, np.zeros(len(years))) * (1 + inflation) ** dt for k in ("learning", "electronics", "other")}
     return pd.DataFrame({
         "year": years,
         "cumulative": x,
-        "learning": parts["learning"] * deflator,
-        "other": parts["other"] * deflator,
-        "total": (parts["learning"] + parts["other"]) * deflator,
+        **deflated,
+        "total": sum(deflated.values()),
     })
 
 
@@ -69,8 +70,8 @@ if __name__ == "__main__":
     ap.add_argument("--inflation", type=float, default=PARAMS["inflation_default"])
     args = ap.parse_args()
     basis = "nominal_usd" if args.nominal else "real_2024_usd"
-    df = run(args.inflation if args.nominal else 0.0).round(4)
+    df = run(args.inflation if args.nominal else 0.0).round(1)
     out = Path(__file__).with_name(f"cost_projection_{basis}.csv")
     df.to_csv(out, index=False)
-    print(df[df.year % 5 == 0].pivot(index="year", columns="technology", values="total").round(3))
+    print(df[df.year % 5 == 0].pivot(index="year", columns="technology", values="total").round(0))
     print(f"Saved {out.name}")

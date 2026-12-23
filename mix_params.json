@@ -23,7 +23,7 @@
       "flh": 1300,
       "life": 30,
       "opex": 10,
-      "hardware_floor": 0.25
+      "hardware_floor": 0.43
     },
     "wind_onshore": {
       "label": "Wind onshore",
@@ -139,7 +139,7 @@
       "cost_response": 0.3
     }
   },
-  "notes": "LCOE in real 2024 USD/MWh, generation in TWh. Observed: history.csv, except the offshore split of wind, which is approximate. Assumptions: demand saturation, carbon cost, cost response, turnover, integration costs, floors, potentials (economic and social limits, not technical ones), scenario settings and Monte Carlo spreads.",
+  "notes": "LCOE in real 2024 USD/MWh, generation in TWh. Observed: history.csv, except the offshore split of wind, which is approximate. Assumptions: demand saturation, carbon cost, cost response, turnover, integration costs, floors, potentials (economic and social limits, not technical ones), scenario settings and Monte Carlo spreads. Retirement follows a Weibull distribution with life as scale. Shape 2.49 is the early-loss case of IRENA and IEA-PVPS 2016 for solar, also applied to wind.",
   "turnover_years": 40,
-  "life_spread": 8
+  "weibull_shape": 2.49
 }

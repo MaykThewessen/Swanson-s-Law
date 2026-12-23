@@ -31,7 +31,7 @@ def test_solar_is_an_s_curve(run):
 
 
 def test_first_projected_solar_build_is_near_observed():
-    """Known bias: the model builds about 16% less solar in 2026 than was observed in 2025."""
+    """Known bias: the model builds about 14% less solar in 2026 than was observed in 2025."""
     built = m.project(m.scenario("central"))[1]["build"][1, 0, 0]
     observed = m.HIST.solar_gw.diff().loc[2025]
     assert built == pytest.approx(observed, rel=0.25)
@@ -68,6 +68,6 @@ def test_replacement_has_no_cliffs(run):
 
 
 def test_everything_built_retires_once():
-    builds = [np.array([100.0])] + [np.array([0.0])] * 60
-    retired = sum(m.retirement([], [None] + builds[:k], 30) for k in range(1, 61))
-    assert float(retired[0]) == pytest.approx(100)
+    builds = [np.array([100.0])] + [np.array([0.0])] * 100
+    retired = sum(m.retirement([], [None] + builds[:k], 30) for k in range(1, 101))
+    assert float(retired[0]) == pytest.approx(100, rel=1e-3)
