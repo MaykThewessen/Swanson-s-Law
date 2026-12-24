@@ -31,7 +31,7 @@ def test_solar_is_an_s_curve(run):
 
 
 def test_first_projected_solar_build_is_near_observed():
-    """Known bias: the model builds about 14% less solar in 2026 than was observed in 2025."""
+    """Known bias: the model builds about 13% less solar in 2026 than was observed in 2025."""
     built = m.project(m.scenario("central"))[1]["build"][1, 0, 0]
     observed = m.HIST.solar_gw.diff().loc[2025]
     assert built == pytest.approx(observed, rel=0.25)

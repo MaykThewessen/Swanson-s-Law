@@ -1,6 +1,7 @@
 import copy
 
 import numpy as np
+import pandas as pd
 import pytest
 
 import cost_model as m
@@ -42,3 +43,9 @@ def test_inverter_learns_faster_than_other_bos():
     df = m.project(m.PARAMS["technologies"]["pv"], YEARS)
     left = df.iloc[-1] / df.iloc[0]
     assert left["learning"] < left["electronics"] < left["other"]
+
+
+def test_total_starts_at_the_observed_2024_cost():
+    seen = pd.read_csv(m.Path(m.__file__).with_name("cost_history.csv"), index_col="year").loc[m.PARAMS["base_year"]]
+    for name, tech in m.PARAMS["technologies"].items():
+        assert sum(p["cost_0"] for p in tech["parts"].values()) == pytest.approx(seen[f"{name}_total"])

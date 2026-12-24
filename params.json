@@ -26,12 +26,12 @@
         },
         "other": {
           "label": "Other BOS + installation",
-          "cost_0": 455,
+          "cost_0": 513,
           "learning_rate": 0.12,
           "drift": 0.0
         }
       },
-      "sources": "Module: 133 USD/kWp in 2024, IRENA and others via Our World in Data. BOS + installation incl. inverter: 500 USD/kWp in 2024. Inverter: 45 USD/kWp, estimate from 100 to 120 EUR/kW in 2013 moved along its learning curve. Learning rate 18.9%: Fraunhofer ISE for Agora Energiewende 2015, SMA data. BOS learning rate: KAPSARC 2017 finds 11%."
+      "sources": "Module: 133 USD/kWp in 2024, IRENA and others via Our World in Data. Total: 691 USD/kWp in 2024 (IRENA). Other BOS + installation is what remains after module and inverter. Inverter: 45 USD/kWp, estimate from 100 to 120 EUR/kW in 2013 moved along its learning curve. Learning rate 18.9%: Fraunhofer ISE for Agora Energiewende 2015, SMA data. BOS learning rate: KAPSARC 2017 finds 11%."
     },
     "wind_onshore": {
       "label": "Wind onshore",
@@ -43,18 +43,18 @@
       "parts": {
         "learning": {
           "label": "Turbine",
-          "cost_0": 750,
+          "cost_0": 679,
           "learning_rate": 0.1,
           "drift": 0.0
         },
         "other": {
           "label": "Permits, civil, grid, site",
-          "cost_0": 400,
+          "cost_0": 362,
           "learning_rate": 0.0,
           "drift": 0.01
         }
       },
-      "sources": "Total ~1150 USD/kW (IRENA 2023). Turbine share ~65%. Drift: rising permitting cost and site depletion, assumption."
+      "sources": "Total: 1.041 USD/kW in 2024 (IRENA). Turbine share ~65%, assumption. Drift: rising permitting cost and site depletion, assumption."
     },
     "wind_offshore": {
       "label": "Wind offshore",
@@ -66,18 +66,18 @@
       "parts": {
         "learning": {
           "label": "Turbine + foundation",
-          "cost_0": 1600,
+          "cost_0": 1573,
           "learning_rate": 0.08,
           "drift": 0.0
         },
         "other": {
           "label": "Installation, grid, site, financing",
-          "cost_0": 1300,
+          "cost_0": 1279,
           "learning_rate": 0.0,
           "drift": 0.015
         }
       },
-      "sources": "Total ~2900 USD/kW (IRENA 2023, after 2022-24 cost rises). Drift: deeper water, longer export cables, supply chain, assumption."
+      "sources": "Total: 2.852 USD/kW in 2024 (IRENA). Turbine + foundation share ~55%, assumption. Drift: deeper water, longer export cables, supply chain, assumption."
     },
     "battery": {
       "label": "Battery storage (4h, utility scale)",
@@ -101,12 +101,12 @@
         },
         "other": {
           "label": "EPC, grid, site",
-          "cost_0": 105,
+          "cost_0": 62,
           "learning_rate": 0.08,
           "drift": 0.0
         }
       },
-      "sources": "Pack: BNEF 2024 (115 USD/kWh). Pack learning is driven by all Li-ion production incl. EVs, so cumulative is all Li-ion (~4 TWh). PCS: 15 USD/kWh (60 USD/kW at 4 hours), assumption, learning rate as PV inverters. Rest of system: NREL ATB 2024, assumption."
+      "sources": "Pack: BNEF 2024 (115 USD/kWh). Pack learning is driven by all Li-ion production incl. EVs, so cumulative is all Li-ion (~4 TWh). PCS: 15 USD/kWh (60 USD/kW at 4 hours), assumption, learning rate as PV inverters. Total: 192 USD/kWh in 2024 (IRENA). EPC, grid and site is what remains after pack and PCS."
     }
   }
 }

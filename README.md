@@ -26,16 +26,18 @@ with `g` a real drift per year. With a positive drift the total cost can bottom 
 |---|---|---|---|---|
 | Solar PV (utility scale) | Module | 133 USD/kWp | 25% | 0%/yr |
 | Solar PV (utility scale) | Inverter | 45 USD/kWp | 18.9% | 0%/yr |
-| Solar PV (utility scale) | Other BOS + installation | 455 USD/kWp | 12% | 0%/yr |
-| Wind onshore | Turbine | 750 USD/kW | 10% | 0%/yr |
-| Wind onshore | Permits, civil, grid, site | 400 USD/kW | 0% | +1.0%/yr |
-| Wind offshore | Turbine + foundation | 1.600 USD/kW | 8% | 0%/yr |
-| Wind offshore | Installation, grid, site, financing | 1.300 USD/kW | 0% | +1.5%/yr |
+| Solar PV (utility scale) | Other BOS + installation | 513 USD/kWp | 12% | 0%/yr |
+| Wind onshore | Turbine | 679 USD/kW | 10% | 0%/yr |
+| Wind onshore | Permits, civil, grid, site | 362 USD/kW | 0% | +1.0%/yr |
+| Wind offshore | Turbine + foundation | 1.573 USD/kW | 8% | 0%/yr |
+| Wind offshore | Installation, grid, site, financing | 1.279 USD/kW | 0% | +1.5%/yr |
 | Battery storage (4h, utility scale) | Li-ion pack | 115 USD/kWh | 19% | 0%/yr |
 | Battery storage (4h, utility scale) | Power converter (PCS) | 15 USD/kWh | 18.9% | 0%/yr |
-| Battery storage (4h, utility scale) | EPC, grid, site | 105 USD/kWh | 8% | 0%/yr |
+| Battery storage (4h, utility scale) | EPC, grid, site | 62 USD/kWh | 8% | 0%/yr |
 
 Observed prices are in `cost_history.csv` (real 2024 USD): solar module price per year since 1975 and Li-ion cell price since 1991 (via Our World in Data), total installed cost for 2010 and 2024 ([IRENA](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf)).
+
+The parts add up to the IRENA world average total for 2024: 691 USD/kWp for solar, 1.041 and 2.852 USD/kW for wind onshore and offshore, 192 USD/kWh for batteries.
 
 Sources and assumptions per technology are in [`params.json`](params.json), which the web page reads too. Wind drift values are assumptions, not measurements. The inverter learning rate of 18.9% comes from [Fraunhofer ISE for Agora Energiewende (2015)](https://www.agora-energiewende.org/fileadmin/Projekte/2014/Kosten-Photovoltaik-2050/AgoraEnergiewende_Current_and_Future_Cost_of_PV_Feb2015_web.pdf), the inverter and PCS prices are estimates.
 
@@ -55,18 +57,18 @@ pytest test_cost_model.py
 
 | TWh per year | 2010 | 2025 | 2035 | 2050 | 2080 | 2100 |
 |---|---|---|---|---|---|---|
-| Solar | 32 | 2.779 | 9.338 (7.676 to 10.996) | 20.416 (15.809 to 24.244) | 40.465 (28.355 to 50.459) | 50.251 (33.807 to 64.904) |
-| Wind onshore | 338 | 2.469 | 5.899 (5.089 to 6.879) | 14.282 (11.179 to 17.261) | 28.303 (22.274 to 31.460) | 30.624 (24.504 to 34.000) |
-| Wind offshore | 8 | 244 | 851 (588 to 1.090) | 2.091 (1.012 to 3.167) | 4.063 (1.437 to 6.958) | 3.782 (1.009 to 7.300) |
-| Hydro | 3.428 | 4.435 | 5.981 (5.665 to 6.314) | 8.121 (7.290 to 8.902) | 10.271 (8.700 to 11.457) | 10.222 (8.547 to 11.433) |
-| Nuclear | 2.726 | 2.812 | 3.316 (2.549 to 4.109) | 4.369 (2.586 to 6.664) | 7.751 (3.578 to 13.941) | 10.530 (4.307 to 19.636) |
-| Bio, geothermal | 387 | 800 | 1.288 (1.184 to 1.370) | 2.168 (1.866 to 2.424) | 3.612 (2.907 to 4.132) | 3.989 (3.150 to 4.583) |
-| Fossil | 14.344 | 18.234 | 15.555 (13.162 to 18.000) | 9.137 (5.530 to 13.825) | 1.960 (0 to 7.413) | 2.923 (190 to 9.162) |
+| Solar | 32 | 2.779 | 9.535 (7.797 to 11.303) | 21.175 (16.352 to 25.168) | 41.945 (29.257 to 52.304) | 52.034 (34.714 to 67.120) |
+| Wind onshore | 338 | 2.469 | 5.879 (5.075 to 6.847) | 14.143 (11.088 to 17.051) | 28.023 (22.014 to 31.144) | 30.390 (24.169 to 33.742) |
+| Wind offshore | 8 | 244 | 838 (576 to 1.071) | 2.008 (954 to 3.081) | 3.827 (1.292 to 6.714) | 3.556 (937 to 6.980) |
+| Hydro | 3.428 | 4.435 | 5.966 (5.647 to 6.299) | 8.072 (7.230 to 8.851) | 10.180 (8.600 to 11.368) | 10.130 (8.423 to 11.337) |
+| Nuclear | 2.726 | 2.812 | 3.284 (2.512 to 4.078) | 4.250 (2.446 to 6.523) | 7.344 (3.282 to 13.368) | 9.895 (3.935 to 18.783) |
+| Bio, geothermal | 387 | 800 | 1.283 (1.177 to 1.366) | 2.148 (1.836 to 2.400) | 3.569 (2.840 to 4.092) | 3.942 (3.087 to 4.523) |
+| Fossil | 14.344 | 18.234 | 15.443 (12.968 to 17.951) | 8.787 (5.099 to 13.493) | 1.539 (0 to 6.964) | 2.376 (28 to 8.468) |
 | **Total** | 21.264 | 31.772 | 42.228 | 60.584 | 96.425 | 112.321 |
 
 Central scenario, 2010 and 2025 observed. A dot separates thousands. In brackets the 10th to 90th percentile of 1.000 Monte Carlo runs. The range covers input uncertainty, not model structure, so the true range is wider.
 
-**Backtest:** fitted on 2012 to 2019, the model gives 6.3% solar in 2025. Observed was 8.7%, extending the past trend gives 10.9%. Averaged over all sources the model is no better than the trend (1.1 against 1.0 percentage points). Its value is in the long run, where a trend cannot saturate. It leans low on solar: it builds 439 GW in 2026, while 511 GW was added in 2025.
+**Backtest:** fitted on 2012 to 2019, the model gives 6.4% solar in 2025. Observed was 8.7%, extending the past trend gives 10.9%. Averaged over all sources the model is no better than the trend (1.1 against 1.0 percentage points). Its value is in the long run, where a trend cannot saturate. It leans low on solar: it builds 443 GW in 2026, while 511 GW was added in 2025.
 
 Observed data from 2010 is in `history.csv` (Ember, Energy Institute and IRENA via [Our World in Data](https://github.com/owid/energy-data), CC BY). The offshore share of wind is approximate. Demand, carbon cost, integration costs and resource limits are assumptions, listed in [`mix_params.json`](mix_params.json).
 
