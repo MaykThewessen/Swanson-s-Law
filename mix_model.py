@@ -112,7 +112,7 @@ def simulate(par, start, end, growth, shape, fixed_ceiling=None):
     battery = CAPEX[st["capex_from"]]
     liion, grid_gwh, grid_built = np.full(n, float(battery["cumulative_0"])), np.zeros(n), []
     top = np.full_like(share, 1 / len(TECHS))
-    out = {k: [] for k in ("share", "gen", "cost", "build", "stock", "demand", "ceiling")}
+    out = {k: [] for k in ("share", "gen", "cost", "build", "stock", "demand", "ceiling", "lcoe")}
 
     for k, year in enumerate(years):
         if year in observed_demand.index:
@@ -160,7 +160,7 @@ def simulate(par, start, end, growth, shape, fixed_ceiling=None):
         else:
             top = fixed_ceiling
         cost = full_cost(lcoe, share, demand, lcos, par)
-        for key, v in (("share", share), ("gen", gen), ("cost", cost), ("demand", demand), ("ceiling", top),
+        for key, v in (("share", share), ("gen", gen), ("cost", cost), ("demand", demand), ("ceiling", top), ("lcoe", lcoe),
                        ("build", np.array([built[t][-1] for t in VRE])), ("stock", np.array([stock[t] for t in VRE]))):
             out[key].append(v)
 
@@ -253,6 +253,7 @@ def export():
             "label": cfg["label"],
             "gen": {t: r["gen"][:, i, 0].round().tolist() for i, t in enumerate(TECHS)},
             "cost": {t: r["cost"][:, i, 0].round(1).tolist() for i, t in enumerate(TECHS)},
+            "lcoe": {t: r["lcoe"][:, TECHS.index(t), 0].round(1).tolist() for t in VRE},
             "build": {t: r["build"][:, i, 0].round().tolist() for i, t in enumerate(VRE)}}
         for i, t in enumerate(TECHS):
             rows.append(pd.DataFrame({"scenario": name, "technology": t, "year": years,
@@ -260,8 +261,13 @@ def export():
                                       "share": r["share"][:, i, 0].round(4), "cost_usd_mwh": r["cost"][:, i, 0].round(1)}))
     _, mc = monte_carlo()
     result["mc"] = {t: np.percentile(mc["share"][:, i] * 100, [10, 50, 90], axis=1).round(1).tolist() for i, t in enumerate(TECHS)}
+    result["mc_gen"] = {t: np.percentile(mc["gen"][:, i], [10, 50, 90], axis=1).round().tolist() for i, t in enumerate(TECHS)}
     result["mc_demand"] = np.percentile(mc["demand"], [10, 50, 90], axis=1).round().tolist()
-    result["backtest"] = backtest().round(1).T.to_dict()
+    result["backtest"] = backtest().round(5).T.to_dict()
+    # Observed years for the charts. Yearly build is net of retirement and starts one year later
+    seen = lambda techs, col: {t: HIST[f"{t}_{col}"].tolist() for t in techs}
+    result["history"] = {"years": HIST.index.tolist(), "gen": seen(TECHS, "twh"), "gw": seen(VRE, "gw"), "lcoe": seen(VRE, "lcoe"),
+                         "build": {t: [None] + HIST[f"{t}_gw"].diff().iloc[1:].round(1).tolist() for t in VRE}}
     (HERE / "mix_results.json").write_text(json.dumps(result, separators=(",", ":")))
     pd.concat(rows).to_csv(HERE / "mix_projection.csv", index=False)
     return result

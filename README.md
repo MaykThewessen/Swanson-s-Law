@@ -29,11 +29,13 @@ with `g` a real drift per year. With a positive drift the total cost can bottom 
 | Solar PV (utility scale) | Other BOS + installation | 455 USD/kWp | 12% | 0%/yr |
 | Wind onshore | Turbine | 750 USD/kW | 10% | 0%/yr |
 | Wind onshore | Permits, civil, grid, site | 400 USD/kW | 0% | +1.0%/yr |
-| Wind offshore | Turbine + foundation | 1600 USD/kW | 8% | 0%/yr |
-| Wind offshore | Installation, grid, site, financing | 1300 USD/kW | 0% | +1.5%/yr |
+| Wind offshore | Turbine + foundation | 1.600 USD/kW | 8% | 0%/yr |
+| Wind offshore | Installation, grid, site, financing | 1.300 USD/kW | 0% | +1.5%/yr |
 | Battery storage (4h, utility scale) | Li-ion pack | 115 USD/kWh | 19% | 0%/yr |
 | Battery storage (4h, utility scale) | Power converter (PCS) | 15 USD/kWh | 18.9% | 0%/yr |
 | Battery storage (4h, utility scale) | EPC, grid, site | 105 USD/kWh | 8% | 0%/yr |
+
+Observed prices are in `cost_history.csv` (real 2024 USD): solar module price per year since 1975 and Li-ion cell price since 1991 (via Our World in Data), total installed cost for 2010 and 2024 ([IRENA](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf)).
 
 Sources and assumptions per technology are in [`params.json`](params.json), which the web page reads too. Wind drift values are assumptions, not measurements. The inverter learning rate of 18.9% comes from [Fraunhofer ISE for Agora Energiewende (2015)](https://www.agora-energiewende.org/fileadmin/Projekte/2014/Kosten-Photovoltaik-2050/AgoraEnergiewende_Current_and_Future_Cost_of_PV_Feb2015_web.pdf), the inverter and PCS prices are estimates.
 
@@ -51,22 +53,22 @@ pytest test_cost_model.py
 2. **History sets the pace.** Solar and wind grow towards that ceiling on an S-curve fitted to observed growth. Hydro, nuclear and biomass turn over slowly, fossil fills the rest.
 3. **Deployment feeds back into cost** through Wright's Law. Retired plant is replaced, so learning continues after saturation, only slower.
 
-| | 2025 | 2035 | 2050 | 2080 | 2100 |
-|---|---|---|---|---|---|
-| Solar | 9% | 22% (18 to 26) | 34% (28 to 38) | 42% (34 to 48) | 45% (36 to 51) |
-| Wind onshore | 8% | 14% (12 to 16) | 24% (19 to 28) | 29% (25 to 32) | 27% (23 to 30) |
-| Wind offshore | 1% | 2% (1 to 3) | 3% (2 to 5) | 4% (2 to 7) | 3% (1 to 6) |
-| Hydro | 14% | 14% (14 to 14) | 13% (13 to 14) | 11% (10 to 12) | 9% (8 to 10) |
-| Nuclear | 9% | 8% (6 to 10) | 7% (4 to 11) | 8% (4 to 14) | 9% (4 to 17) |
-| Bio, geothermal | 3% | 3% (3 to 3) | 4% (3 to 4) | 4% (3 to 4) | 4% (3 to 4) |
-| Fossil | 57% | 37% (31 to 42) | 15% (9 to 23) | 2% (0 to 8) | 3% (0 to 8) |
-| **Total TWh** | 31773 | 42229 | 60584 | 96425 | 112321 |
+| TWh per year | 2010 | 2025 | 2035 | 2050 | 2080 | 2100 |
+|---|---|---|---|---|---|---|
+| Solar | 32 | 2.779 | 9.338 (7.676 to 10.996) | 20.416 (15.809 to 24.244) | 40.465 (28.355 to 50.459) | 50.251 (33.807 to 64.904) |
+| Wind onshore | 338 | 2.469 | 5.899 (5.089 to 6.879) | 14.282 (11.179 to 17.261) | 28.303 (22.274 to 31.460) | 30.624 (24.504 to 34.000) |
+| Wind offshore | 8 | 244 | 851 (588 to 1.090) | 2.091 (1.012 to 3.167) | 4.063 (1.437 to 6.958) | 3.782 (1.009 to 7.300) |
+| Hydro | 3.428 | 4.435 | 5.981 (5.665 to 6.314) | 8.121 (7.290 to 8.902) | 10.271 (8.700 to 11.457) | 10.222 (8.547 to 11.433) |
+| Nuclear | 2.726 | 2.812 | 3.316 (2.549 to 4.109) | 4.369 (2.586 to 6.664) | 7.751 (3.578 to 13.941) | 10.530 (4.307 to 19.636) |
+| Bio, geothermal | 387 | 800 | 1.288 (1.184 to 1.370) | 2.168 (1.866 to 2.424) | 3.612 (2.907 to 4.132) | 3.989 (3.150 to 4.583) |
+| Fossil | 14.344 | 18.234 | 15.555 (13.162 to 18.000) | 9.137 (5.530 to 13.825) | 1.960 (0 to 7.413) | 2.923 (190 to 9.162) |
+| **Total** | 21.264 | 31.772 | 42.228 | 60.584 | 96.425 | 112.321 |
 
-Central scenario. In brackets the 10th to 90th percentile of 1000 Monte Carlo runs. The range covers input uncertainty, not model structure, so the true range is wider.
+Central scenario, 2010 and 2025 observed. A dot separates thousands. In brackets the 10th to 90th percentile of 1.000 Monte Carlo runs. The range covers input uncertainty, not model structure, so the true range is wider.
 
 **Backtest:** fitted on 2012 to 2019, the model gives 6.3% solar in 2025. Observed was 8.7%, extending the past trend gives 10.9%. Averaged over all sources the model is no better than the trend (1.1 against 1.0 percentage points). Its value is in the long run, where a trend cannot saturate. It leans low on solar: it builds 439 GW in 2026, while 511 GW was added in 2025.
 
-Observed data is in `history.csv` (Ember, Energy Institute and IRENA via [Our World in Data](https://github.com/owid/energy-data), CC BY). The offshore share of wind is approximate. Demand, carbon cost, integration costs and resource limits are assumptions, listed in [`mix_params.json`](mix_params.json).
+Observed data from 2010 is in `history.csv` (Ember, Energy Institute and IRENA via [Our World in Data](https://github.com/owid/energy-data), CC BY). The offshore share of wind is approximate. Demand, carbon cost, integration costs and resource limits are assumptions, listed in [`mix_params.json`](mix_params.json).
 
 ```bash
 python mix_model.py              # -> mix_projection.csv, mix_results.json

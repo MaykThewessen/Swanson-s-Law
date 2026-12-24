@@ -71,3 +71,15 @@ def test_everything_built_retires_once():
     builds = [np.array([100.0])] + [np.array([0.0])] * 100
     retired = sum(m.retirement([], [None] + builds[:k], 30) for k in range(1, 101))
     assert float(retired[0]) == pytest.approx(100, rel=1e-3)
+
+
+def test_published_history_joins_the_model():
+    """Charts glue observed years to the model, so both must agree in the start year."""
+    saved = json.loads((m.HERE / "mix_results.json").read_text())
+    past = saved["history"]
+    assert past["years"] == list(range(2010, saved["years"][0] + 1))
+    for name, s in saved["scenarios"].items():
+        for t in m.TECHS:
+            assert s["gen"][t][0] == pytest.approx(past["gen"][t][-1], abs=1)
+        for t in m.VRE:
+            assert s["lcoe"][t][0] == pytest.approx(past["lcoe"][t][-1], abs=0.1)
